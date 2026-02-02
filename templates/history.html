@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <table class="table">
+        <tr>
+            <th>Stock</th>
+            <th>Symbol</th>
+            <th>Price</th>
+            <th>Number of Shares</th>
+            <th>Date and Time</th>
+            <th>Transaction Type</th>
+        </tr>
+        {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction["stock"] }}</td>
+                <td>{{ transaction["symbol"] }}</td>
+                <td>{{ transaction["price"] | usd}}</td>
+                <td>{{ transaction["shares"] }}</td>
+                <td>{{ transaction["time"] }}</td>
+                <td>{{ transaction["transaction_type"] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock %}
